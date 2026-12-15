@@ -13,7 +13,7 @@ A lightweight, zero-dependency Python 3 health monitor for Zcash zebrad nodes. B
 ## Live Verification
 Tested live against a zebrad (v7.3.0) node on Rocky Linux with rootless Podman (--network=host), verifying LOW_PEERS alerting at 3 peers, NODE_ERROR detection, peer recovery up to 7 peers, and block height climbing past 11,200.
 
-![Zebra Monitor Live Output](demo.png)
+![Zebra Monitor Live Output](<Screenshot from 2026-12-14 18-17-23.png>)
 
 ## Quick Start
 
