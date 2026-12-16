@@ -5,15 +5,16 @@ A lightweight, zero-dependency Python 3 health monitor for Zcash zebrad nodes. B
 ## Features
 - Zero dependencies: uses only Python 3 standard library modules.
 - Polls zebrad JSON-RPC (getinfo) on a configurable interval.
-- Supports Zebra .cookie authentication or basic user:pass authentication.
+- Automatically detects Zebra's default `.cookie` file
 - Sends webhook alerts (such as Discord webhooks) with cooldown logic to avoid alert spam.
 - Detects UNREACHABLE RPC, STALLED block height, LOW_PEERS, and NODE_ERROR conditions.
 - Includes mock_zebrad.py for local testing in healthy, stalled, low_peers, and error modes.
 
 ## Live Verification
-Tested live against a zebrad (v7.3.0) node on Rocky Linux with rootless Podman (--network=host), verifying LOW_PEERS alerting at 3 peers, NODE_ERROR detection, peer recovery up to 7 peers, and block height climbing past 11,200.
+Tested live against Zebra `v8.0.0+git.55fd7f7` on Rocky Linux with rootless Podman (`--network=host`), verifying `LOW_PEERS` alerting, `NODE_ERROR` detection, peer recovery, and block height climbing past 7,200—as well as live Mainnet RPC `.cookie` authentication.
 
-![Zebra Monitor Live Output](<Screenshot From 2026-12-14 18-17-23.png>)
+
+![Zebra v8.0.0 Monitor Live Output](<Screenshot From 2026-12-15 18-40-26.png>)
 
 ## Quick Start
 
