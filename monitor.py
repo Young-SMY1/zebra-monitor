@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 RPC_HOST = os.getenv("ZEBRA_RPC_HOST", "127.0.0.1")
 RPC_PORT = os.getenv("ZEBRA_RPC_PORT", "8232")
 RPC_URL = os.getenv("ZEBRA_RPC_URL", f"http://{RPC_HOST}:{RPC_PORT}")
-COOKIE_PATH = os.getenv("ZEBRA_COOKIE_PATH", "")  # e.g., ~/.cache/zebra/.cookie
+DEFAULT_COOKIE_PATH = os.path.join(os.getenv("XDG_CACHE_HOME", os.path.expanduser("~/.cache")), "zebra", ".cookie"); COOKIE_PATH = os.path.expanduser(os.getenv("ZEBRA_COOKIE_PATH", "").strip()) or (DEFAULT_COOKIE_PATH if os.path.exists(DEFAULT_COOKIE_PATH) else "")
 RPC_USER = os.getenv("ZEBRA_RPC_USER", "")
 RPC_PASS = os.getenv("ZEBRA_RPC_PASS", "")
 DISCORD_WEBHOOK = os.getenv("DISCORD_WEBHOOK_URL", "")
